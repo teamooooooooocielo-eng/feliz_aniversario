@@ -1,0 +1,243 @@
+/* ========================================================
+   1. FUENTES & RESET GENERAL
+   ======================================================== */
+@font-face {
+    font-family: 'MoonStar';
+    src: url('fuentes/Moonstar.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: white;
+    font-family: sans-serif;
+    overflow-x: hidden;
+}
+
+/* ========================================================
+   2. ELEMENTOS DE FONDO Y NAVE (CAPAS FIJAS)
+   ======================================================== */
+#gif-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -100;
+    filter: brightness(0.5); 
+}
+
+.contenedor-nave {
+    position: fixed;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none; /* Deja pasar los clics hacia el fondo */
+}
+
+.nave {
+    width: 70px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2)); 
+}
+
+#mi-gif-decorativo {
+    position: fixed;
+    top: 92%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    width: 100px;
+    height: auto;
+    pointer-events: none;
+}
+
+/* ========================================================
+   3. ESTRUCTURA DEL ESPACIO Y ESTACIONES
+   ======================================================== */
+.espacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.estacion-planeta {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.titulo-inicio {
+    font-family: 'MoonStar', sans-serif;
+    font-size: 4rem;
+    color: #aaaaaa;
+    text-align: center;
+    animation: parpadeo 2s infinite;
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ========================================================
+   4. PLANETAS INTERACTIVOS
+   ======================================================== */
+.planeta-interactivo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 0.4s ease;
+    will-change: opacity;
+    animation: latido-planeta 3s ease-in-out infinite;
+}
+
+.img-planeta {
+    width: 180px; 
+    height: auto;
+    pointer-events: auto; /* Garantiza la detección del clic */
+}
+
+.label-planeta {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tamaños específicos por planeta */
+#estacion-1 .img-planeta { width: 140px; }
+#estacion-2 .img-planeta { width: 120px; }
+#estacion-3 .img-planeta { width: 250px; }
+#estacion-4 .img-planeta { width: 200px; }
+#estacion-5 .img-planeta { width: 170px; }
+
+/* Animación de latido */
+@keyframes latido-planeta {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+    }
+    50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.6));
+    }
+}
+
+/* Desfases del latido */
+#estacion-1 .planeta-interactivo { animation-delay: 0s; }
+#estacion-2 .planeta-interactivo { animation-delay: 0.6s; }
+#estacion-3 .planeta-interactivo { animation-delay: 1.2s; }
+#estacion-4 .planeta-interactivo { animation-delay: 1.8s; }
+#estacion-5 .planeta-interactivo { animation-delay: 2.4s; }
+
+/* ========================================================
+   5. VENTANA EMERGENTE (MODAL / POPUP)
+   ======================================================== */
+.modal {
+    display: none; /* Se activa con el JavaScript como "flex" */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 99999; /* Asegura quedar por encima de la nave y el fondo */
+    justify-content: center;
+    align-items: center;
+}
+
+.contenido-modal {
+    background-color: #111111;
+    border: 2px solid #333333;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 85%;
+    position: relative;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaaaaa;
+}
+
+.cerrar-modal:hover {
+    color: #ffffff;
+}
+
+.img-modal {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    border-radius: 12px;
+    margin-top: 15px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================================
+   6. RESPONSIVE / ADAPTACIÓN A PANTALLAS DE PC
+   ======================================================== */
+@media (min-width: 769px) {
+    body {
+        background-color: #000000 !important;
+    }
+
+    #gif-fondo {
+        width: 100% !important;
+        max-width: 450px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .espacio {
+        max-width: 450px !important;
+        margin: 0 auto !important;
+        position: relative;
+        min-height: 100vh;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contenedor-nave {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 100% !important;
+        max-width: 450px !important;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Permite que el modal ocupe toda la pantalla de la PC y quede bien centrado */
+    .modal {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        left: 0 !important;
+        transform: none !important;
+    }
+}
